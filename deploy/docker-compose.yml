@@ -1,0 +1,17 @@
+version: "3.8"
+
+services:
+  anythingllm:
+    image: mintplexlabs/anythingllm:latest
+    container_name: anythingllm
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    cap_add:
+      - SYS_ADMIN
+    environment:
+      - STORAGE_DIR=/app/server/storage
+    volumes:
+      - //mystorageaccount.file.core.windows.net/myfileshare:/app/server/storage
+      - //mystorageaccount.file.core.windows.net/myfileshare/logs:/app/server/logs
+      - //mystorageaccount.file.core.windows.net/myfileshare/.env:/app/server/.env
